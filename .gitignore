@@ -7,10 +7,10 @@ env/
 venv/
 .env
 
-# Audio outputs
-*.wav
-*.mp3
-outputs/
+# Audio outputs (Enabled by user request)
+# *.wav
+# *.mp3
+# outputs/
 voices/*.pt
 
 # IDEs
