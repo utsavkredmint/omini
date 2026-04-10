@@ -10,11 +10,11 @@ import os
 import torch
 import torchaudio
 from omnivoice import OmniVoice
-
 from dotenv import load_dotenv
+from gpu_utils import get_device, get_dtype, log_device_info
 
-load_dotenv()
-# HF_TOKEN is now loaded from .env
+load_dotenv() # Load from .env file
+os.environ["HF_TOKEN"] = os.getenv("HF_TOKEN", "")
 
 # =========================
 # CONFIG
@@ -29,17 +29,9 @@ TEXT_TO_GENERATE = "कृपया बताइए, पिछली सर्�
 # =========================
 # DEVICE SETUP
 # =========================
-if torch.backends.mps.is_available():
-    DEVICE = "mps"   # Apple Silicon GPU
-    DTYPE = torch.float16
-elif torch.cuda.is_available():
-    DEVICE = "cuda"
-    DTYPE = torch.float16
-else:
-    DEVICE = "cpu"
-    DTYPE = torch.float32
-
-print(f"Using device: {DEVICE}, dtype: {DTYPE}")
+DEVICE = get_device()
+DTYPE = get_dtype()
+log_device_info()
 
 # =========================
 # STEP 1: TRIM AUDIO (10 sec)

@@ -1,8 +1,19 @@
-.env
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.env
+
+# Audio outputs
 *.wav
 *.mp3
 outputs/
-.venv/
+voices/*.pt
+
+# IDEs
+.vscode/
+.idea/
 .DS_Store
-*.pt

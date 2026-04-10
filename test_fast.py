@@ -1,12 +1,14 @@
-from omnivoice import OmniVoice
 import torch
 import torchaudio
+from omnivoice import OmniVoice
+from gpu_utils import get_device, get_dtype, log_device_info
 
-# 1. Load Model (CPU optimized)
+# 1. Load Model (GPU Optimized)
+log_device_info()
 model = OmniVoice.from_pretrained(
     "k2-fsa/OmniVoice",
-    device_map="cpu",
-    dtype=torch.float32
+    device_map=get_device(),
+    dtype=get_dtype()
 )
 
 # 2. Fast Processing: Trim reference audio to 5 seconds

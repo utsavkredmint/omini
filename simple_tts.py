@@ -2,6 +2,7 @@ import sys
 import torch
 from omnivoice import OmniVoice
 from voice_manager import VoiceManager
+from gpu_utils import get_device, get_dtype, log_device_info
 
 def main():
     if len(sys.argv) < 3:
@@ -16,11 +17,12 @@ def main():
     print("--- OmniVoice Simple TTS ---")
     print(f"Loading Model and Voice ID: {voice_id}...")
 
-    # Initialize model
+    # Initialize model with GPU settings
+    log_device_info()
     model = OmniVoice.from_pretrained(
         "k2-fsa/OmniVoice",
-        device_map="cpu",
-        dtype=torch.float32
+        device_map=get_device(),
+        dtype=get_dtype()
     )
 
     # Use VoiceManager to handle IDs

@@ -4,14 +4,16 @@ import sounddevice as sd
 import keyboard
 import time
 from omnivoice import OmniVoice
+from gpu_utils import get_device, get_dtype, log_device_info
 
 # =========================
-# LOAD MODEL
+# LOAD MODEL (GPU Optimized)
 # =========================
+log_device_info()
 model = OmniVoice.from_pretrained(
     "k2-fsa/OmniVoice",
-    device_map="cpu",   # use "mps" if on Apple Silicon
-    dtype=torch.float32
+    device_map=get_device(),
+    dtype=get_dtype()
 )
 
 SAMPLE_RATE = 24000

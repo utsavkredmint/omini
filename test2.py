@@ -2,11 +2,13 @@ import torch
 import torchaudio
 import sounddevice as sd
 from omnivoice import OmniVoice
+from gpu_utils import get_device, get_dtype, log_device_info
 
+log_device_info()
 model = OmniVoice.from_pretrained(
     "k2-fsa/OmniVoice",
-    device_map="cpu",
-    dtype=torch.float32
+    device_map=get_device(),
+    dtype=get_dtype()
 )
 
 SAMPLE_RATE = 24000

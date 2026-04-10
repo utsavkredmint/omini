@@ -3,6 +3,7 @@ import torch
 import torchaudio
 from omnivoice import OmniVoice
 from omnivoice.models.omnivoice import VoiceClonePrompt
+from gpu_utils import get_device, get_dtype, log_device_info
 
 class VoiceManager:
     def __init__(self, model: OmniVoice = None, voices_dir: str = "voices"):
@@ -44,7 +45,15 @@ class VoiceManager:
             if not os.path.exists(filepath):
                 raise FileNotFoundError(f"Voice ID '{name}' not found in {self.voices_dir}")
         
-        return torch.load(filepath)
+        prompt = torch.load(filepath)
+        
+        # Ensure prompt tensors are moved to the same device as the model
+        if self.model:
+            device = self.model.device
+            if hasattr(prompt, 'ref_audio_tokens') and prompt.ref_audio_tokens is not None:
+                prompt.ref_audio_tokens = prompt.ref_audio_tokens.to(device)
+        
+        return prompt
 
     def generate_audio(self, voice_id: str, text: str):
         """
@@ -92,11 +101,11 @@ if __name__ == "__main__":
     # Example: How to use it in any script
     
     # 1. Initialize OmniVoice (only once)
-    print("Initialising model...")
+    log_device_info()
     model = OmniVoice.from_pretrained(
         "k2-fsa/OmniVoice",
-        device_map="cpu",
-        dtype=torch.float32
+        device_map=get_device(),
+        dtype=get_dtype()
     )
     
     # 2. Use VoiceManager

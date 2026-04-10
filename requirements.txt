@@ -1,0 +1,25 @@
+# Core AI/ML dependencies
+torch>=2.2.0
+torchaudio>=2.2.0
+transformers
+accelerate
+huggingface_hub
+
+# OmniVoice (Installed from GitHub)
+omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git
+
+# Audio & System dependencies
+sounddevice
+soundfile
+pydub
+keyboard
+
+# CLI & UI
+rich
+python-dotenv
+tqdm
+
+# Optional: Web server if needed
+fastapi
+uvicorn
+python-multipart

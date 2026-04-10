@@ -7,6 +7,7 @@ from rich.prompt import Prompt
 from rich.status import Status
 from omnivoice import OmniVoice
 from voice_manager import VoiceManager
+from gpu_utils import get_device, get_dtype, log_device_info
 
 console = Console()
 
@@ -18,11 +19,12 @@ def main():
     console.print(Panel.fit("[bold blue]OmniVoice[/bold blue] - [bold green]Live Typing System[/bold green]", border_style="blue"))
     
     # 1. Initialize Model
+    log_device_info()
     with Status("[bold yellow]Initializing OmniVoice Model... (Wait for it)", console=console) as status:
         model = OmniVoice.from_pretrained(
             "k2-fsa/OmniVoice",
-            device_map="cpu",
-            dtype=torch.float32
+            device_map=get_device(),
+            dtype=get_dtype()
         )
         manager = VoiceManager(model, voices_dir="voices")
         status.update("[bold green]Model Loaded Successfully!")

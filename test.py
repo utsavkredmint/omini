@@ -1,13 +1,14 @@
-from omnivoice import OmniVoice
 import torch
 import torchaudio
+from omnivoice import OmniVoice
+from gpu_utils import get_device, get_dtype, log_device_info
 
+log_device_info()
 model = OmniVoice.from_pretrained(
     "k2-fsa/OmniVoice",
-    device_map="cpu",
-    dtype=torch.float32
+    device_map=get_device(),
+    dtype=get_dtype()
 )
-# Apple Silicon users: use device_map="mps" instead
 
 audio = model.generate(
     text="कृपया बताइए, पिछली सर्विस के बाद गाड़ी लगभग कितने किलोमीटर चली है?",
